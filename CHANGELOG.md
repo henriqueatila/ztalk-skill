@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.0.4] - 2026-12-08
+
+### Adicionado
+
+- Conduta para áreas sem guia (telefonia, relatórios ou outras que a instância ofereça): avisar o usuário, ler a descrição das ferramentas e pedir aprovação antes de gravar.
+- Seção "Limitações" no README explicando o que ainda não tem guia e como contribuir.
+
 ## [2.0.3] - 2026-12-08
 
 ### Alterado

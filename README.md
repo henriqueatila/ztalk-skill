@@ -148,6 +148,22 @@ reais), enviar mensagens a grupos, excluir ou mesclar contatos, excluir automaç
 funis, produtos ou filas, publicar pesquisas, importar catálogo apagando produtos e
 ligar recursos que podem fazer o WhatsApp bloquear o número.
 
+## Limitações
+
+O MCP do ZTalk oferece ferramentas diferentes conforme os recursos ligados em cada
+instância. A skill foi escrita e testada numa instância com 30 áreas e 268
+ferramentas, todas cobertas pelos guias.
+
+**Telefonia e relatórios** aparecem na descrição do próprio MCP, mas não estavam
+ligados na instância usada nos testes, então ainda não têm guia. A skill funciona
+nessas áreas mesmo assim: ela segue a descrição de cada ferramenta, avisa que não
+tem orientação específica e pede aprovação antes de qualquer gravação. O que falta
+são as dicas de armadilhas e de ordem de trabalho dessas duas áreas.
+
+Se a sua instância tem telefonia, relatórios ou outra área que os guias não citam,
+abra uma issue com a lista de ferramentas que o `config_capabilities` mostra (sem
+dados de clientes). Com isso dá para escrever o guia que falta.
+
 ## Como a skill foi testada
 
 - **Com e sem a skill:** o mesmo pedido foi feito a agentes novos, com e sem a skill,

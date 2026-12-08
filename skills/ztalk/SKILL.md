@@ -4,7 +4,7 @@ description: Configura e opera a plataforma ZTalk (omni) pelo servidor MCP dela,
 license: MIT
 compatibility: Requer o servidor MCP do ZTalk (nome técnico omni) conectado ao agente. Funciona em Claude Code, Claude.ai/Desktop e outros agentes com suporte a skills e MCP.
 metadata:
-  version: "2.0.3"
+  version: "2.0.4"
   language: pt-BR
   unofficial: "true"
 ---
@@ -156,6 +156,12 @@ Carregue apenas o guia da área da tarefa.
 | Filas, usuários, horários, contatos, etiquetas, tickets, tarefas, formulários | `references/atendimento-e-cadastros.md` |
 | Campanhas de WhatsApp e pesquisas | `references/campanhas-e-pesquisas.md` |
 | Roteiros completos (atendimento com IA do zero, auditoria, lacunas de conhecimento) | `references/receitas.md` |
+
+Telefonia e relatórios, que algumas instâncias têm, ainda não têm guia; o mesmo
+vale para qualquer área que `config_capabilities` mostre e a tabela acima não cite.
+Nessas áreas, avise o usuário que a skill não tem orientação específica, leia a
+descrição de cada ferramenta antes de usá-la e trate toda gravação como de risco:
+leia o estado antes, mostre o plano e espere o "ok".
 
 As descrições das próprias ferramentas do MCP são a fonte mais atual de campos,
 padrões e limites. Os guias dizem como combinar as ferramentas e onde estão os
