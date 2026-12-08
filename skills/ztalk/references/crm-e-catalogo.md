@@ -81,3 +81,9 @@ conector "Atendimento em curso" precisa do funil em `pipelineIds`.
 
 Teste: `virtualchat_open` com o `queueId` da fila; `virtualchat_cart_ops`,
 `virtualchat_get_cart` e `virtualchat_cart_convert` simulam o cliente.
+`virtualchat_cart_attach` anexa um arquivo como cliente (por exemplo, a foto de uma
+receita) e só funciona se a fila deixar o cliente anexar; `virtualchat_cart_detach`
+remove apenas o que o próprio cliente anexou. Para testar o follow-up de carrinho no
+modo "saiu do catálogo", use `virtualchat_catalog_presence` com `present=true` e
+depois `present=false`: a saída dispara a mensagem do assistente depois da espera
+configurada, e uma nova entrada cancela a saída pendente.

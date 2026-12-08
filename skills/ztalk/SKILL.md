@@ -4,7 +4,7 @@ description: Configura e opera a plataforma ZTalk (omni) pelo servidor MCP dela,
 license: MIT
 compatibility: Requer o servidor MCP do ZTalk (nome técnico omni) conectado ao agente. Funciona em Claude Code, Claude.ai/Desktop e outros agentes com suporte a skills e MCP.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   language: pt-BR
   unofficial: "true"
 ---

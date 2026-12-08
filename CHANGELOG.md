@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.0.1] - 2026-12-08
+
+### Alterado
+
+- README reescrito em português mais claro, com o logo do ZTalk e a descrição de cada comando.
+- Guia de CRM e catálogo cobre os anexos do carrinho e a simulação de entrada e saída do catálogo no chat de teste.
+
 ## [2.0.0] - 2026-12-08
 
 ### Adicionado
