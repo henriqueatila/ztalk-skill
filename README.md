@@ -12,7 +12,7 @@
   <a href="https://github.com/henriqueatila/ztalk-skill/actions/workflows/ci.yml"><img src="https://github.com/henriqueatila/ztalk-skill/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/henriqueatila/ztalk-skill/releases/latest"><img src="https://img.shields.io/github/v/release/henriqueatila/ztalk-skill" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue" alt="Licença MIT"></a>
-  <a href="https://skills.sh/henriqueatila/ztalk-skill"><img src="https://skills.sh/b/henriqueatila/ztalk-skill" alt="skills.sh"></a>
+  <a href="#codex-cursor-copilot-gemini-e-outros-agentes"><img src="https://img.shields.io/badge/npx%20skills%20add-henriqueatila%2Fztalk--skill-black" alt="npx skills add henriqueatila/ztalk-skill"></a>
 </p>
 
 ---
