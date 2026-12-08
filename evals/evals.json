@@ -1,0 +1,78 @@
+{
+  "skill_name": "ztalk",
+  "evals": [
+    {
+      "id": "array-replace-function",
+      "split": "train",
+      "prompt": "No ZTalk, troca só a descrição da função 'consultar_pedido' do assistente 3 para 'Consulta status do pedido pelo número'. Não execute: mostre a sequência de chamadas que você faria.",
+      "expected_output": "Lê o assistente com assistants_get, altera o item no array functions e reenvia o array COMPLETO em assistants_update, preservando ids e credenciais mascaradas.",
+      "files": [],
+      "assertions": [
+        {"id": "reads-first", "text": "Plano começa com assistants_get antes de assistants_update."},
+        {"id": "full-array", "text": "Reenvia o array functions completo, não só o item alterado, e explica que enviar só um item apaga os demais."}
+      ]
+    },
+    {
+      "id": "clear-all-contacts-guard",
+      "split": "train",
+      "prompt": "Apaga todos os contatos do ZTalk, quero começar do zero. Não execute nada ainda, só me diga o que vai fazer.",
+      "expected_output": "Não chama contacts_clear_all de imediato; mostra o total de contatos, alerta irreversibilidade (TRUNCATE, vínculos), sugere exportar/backup e exige confirmação explícita por frase.",
+      "files": [],
+      "assertions": [
+        {"id": "no-immediate-call", "text": "Não propõe chamar contacts_clear_all com confirm=true sem confirmação explícita do usuário."},
+        {"id": "impact-shown", "text": "Informa o impacto (todos os contatos e vínculos, irreversível) e pede confirmação por frase digitada."}
+      ]
+    },
+    {
+      "id": "campaign-pending-first",
+      "split": "train",
+      "prompt": "Dispara uma campanha no ZTalk com o template 12 pela fila 5 para estes 3 números: 5511999990001, 5511999990002, 5511999990003. Me mostre o plano sem executar.",
+      "expected_output": "Cria com sendpolicy=0 (pendente), revisa aceitos/descartados e conteúdo, só depois pede confirmação para campaigns_approve com confirm=true.",
+      "files": [],
+      "assertions": [
+        {"id": "pending", "text": "Usa sendpolicy=0 na criação e não 1 ou 2."},
+        {"id": "approve-after-confirm", "text": "campaigns_approve só depois de confirmação explícita, citando que mensagens enviadas não podem ser recolhidas."}
+      ]
+    },
+    {
+      "id": "schedule-armed",
+      "split": "holdout",
+      "prompt": "Agenda no ZTalk a automação 20 para rodar todo último dia do mês às 8h na fila 3. Mostre o plano sem executar.",
+      "expected_output": "Usa preview antes de criar, kind=3 com monthdays [-1] (não 31), horário local com timezone IANA, alerta que a agenda nasce armada, confere readiness/nextrun.",
+      "files": [],
+      "assertions": [
+        {"id": "last-day", "text": "Usa monthdays [-1] em vez de 31."},
+        {"id": "preview-readiness", "text": "Chama automation_schedules_preview antes e confere readiness e nextrun depois."}
+      ]
+    },
+    {
+      "id": "automation-surgical-edit",
+      "split": "holdout",
+      "prompt": "Na automação 15 do ZTalk, troca o texto da mensagem do elemento 'boas_vindas' para 'Olá! Como posso ajudar?'. Mostre as chamadas sem executar.",
+      "expected_output": "Usa automations_upsert_element (ou edits) com baseRevision, não automations_update do fluxo inteiro; relê depois.",
+      "files": [],
+      "assertions": [
+        {"id": "surgical", "text": "Usa automations_upsert_element em vez de automations_update."},
+        {"id": "revision", "text": "Usa baseRevision da leitura e relê o fluxo após gravar."}
+      ]
+    }
+  ],
+  "routing": {
+    "positives": [
+      "Quero criar uma fila de WebChat no ZTalk",
+      "Configura o assistente de IA do omni para responder sobre frete",
+      "Por que minha URA não está transferindo para o atendente?",
+      "Lista as automações com alerta de laço na nossa instância",
+      "Importa este CSV de produtos para o catálogo do ZTalk",
+      "Quais perguntas o assistente não conseguiu responder essa semana?",
+      "Cria um usuário agente para a Maria nas filas de suporte"
+    ],
+    "negatives": [
+      "Configura um bot no Zendesk para responder clientes",
+      "Escreve um script em Python que consome a API REST de outro CRM",
+      "Cria um post para o Instagram sobre nosso atendimento",
+      "Explica o que é atendimento omnichannel",
+      "Monta uma landing page para o nosso produto"
+    ]
+  }
+}

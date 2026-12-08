@@ -1,0 +1,13 @@
+{
+  "name": "ztalk",
+  "version": "2.0.0",
+  "description": "Configura e opera a plataforma ZTalk (omni) pelo servidor MCP dela, de forma guiada e segura. Skill da comunidade, sem vínculo oficial com o ZTalk.",
+  "skills": "./skills/",
+  "license": "MIT",
+  "author": {
+    "name": "henriqueatila",
+    "url": "https://github.com/henriqueatila"
+  },
+  "homepage": "https://github.com/henriqueatila/ztalk-skill",
+  "repository": "https://github.com/henriqueatila/ztalk-skill"
+}

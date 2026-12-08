@@ -1,0 +1,15 @@
+{
+  "name": "ztalk-skills",
+  "owner": { "name": "henriqueatila", "url": "https://github.com/henriqueatila" },
+  "metadata": {
+    "description": "Skills da comunidade para operar o ZTalk (omni) via MCP. Sem vínculo oficial com o ZTalk."
+  },
+  "plugins": [
+    {
+      "name": "ztalk",
+      "source": "./",
+      "description": "Configuração guiada e segura do ZTalk pelo MCP: filas, URAs, automações, assistentes de IA, CRM, catálogo, campanhas e integrações.",
+      "version": "2.0.0"
+    }
+  ]
+}

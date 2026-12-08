@@ -1,0 +1,17 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento [SemVer](https://semver.org/lang/pt-BR/).
+
+## [2.0.0] - 2026-12-08
+
+### Adicionado
+
+- Skill `ztalk` com ciclo guiado: entender, ler o estado, pensar criticamente, propor plano, executar guardando o estado anterior, verificar e relatar com "como desfazer".
+- Níveis de risco, confirmação da instância (produção ou homologação) e confirmação explícita para ações com efeito real ou destrutivas.
+- Economia de tokens e desempenho: leituras e gravações mínimas, esquemas carregados só quando necessários, guias abertos sob demanda.
+- Guias por área: segurança, automações, gatilhos e integrações, assistentes de IA, conhecimento e arquivos, CRM e catálogo, atendimento e cadastros, campanhas e pesquisas.
+- Roteiros completos: atendimento com IA do zero, auditoria, lacunas de conhecimento, depuração, campanha segura, cópia de fluxos.
+- Atalhos do Claude Code: `/ztalk:auditoria`, `/ztalk:atendimento-ia`, `/ztalk:lacunas`, `/ztalk:depurar`.
+- Pacotes para Claude Code (plugin), Claude.ai (zip), Codex e formato aberto de skills (`npx skills add`).
+- CI com validação da skill, testes, varredura de dados pessoais e segredos, e release automático por tag.
+- Cenários antes e depois em `tests/scenarios/` e conversas de exemplo em `examples/`.

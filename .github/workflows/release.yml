@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install PyYAML==6.0.3
+
+      - name: Validar skill e manifestos
+        run: python3 scripts/validate.py
+
+      - name: Conferir versão da tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(python3 -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["version"])')"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag v$tag não bate com a versão $version dos manifestos" >&2
+            exit 1
+          fi
+
+      - name: Gerar pacote para Claude.ai
+        run: ./scripts/package-claude-ai.sh
+
+      - name: Extrair notas do CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" {found=1; next}
+            found && /^## \[/ {exit}
+            found {print}
+          ' CHANGELOG.md > notes.md
+          cat >> notes.md <<'TXT'
+
+          ## Instalação
+
+          - **Claude Code:** `/plugin marketplace add henriqueatila/ztalk-skill` e depois `/plugin install ztalk@ztalk-skills`
+          - **Claude.ai / Desktop:** baixe `ztalk.zip` abaixo e envie em Configurações → Capacidades → Skills
+          - **Outros agentes:** `npx skills add henriqueatila/ztalk-skill`
+
+          Requer o MCP do ZTalk conectado. Skill da comunidade, sem vínculo oficial com o ZTalk.
+          TXT
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/ztalk.zip --title "ZTalk skill $GITHUB_REF_NAME" --notes-file notes.md
