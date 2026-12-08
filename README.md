@@ -164,25 +164,32 @@ ligar recursos que podem fazer o WhatsApp bloquear o número.
 
 ## Estrutura
 
-```text
-skills/ztalk/
-├── SKILL.md                    # Arquivo principal: forma de trabalho, riscos, economia
-└── references/                 # Guias por área, lidos só quando necessário
-    ├── seguranca-e-riscos.md
-    ├── automacoes.md
-    ├── gatilhos-e-integracoes.md
-    ├── assistentes-ia.md
-    ├── conhecimento-e-arquivos.md
-    ├── crm-e-catalogo.md
-    ├── atendimento-e-cadastros.md
-    ├── campanhas-e-pesquisas.md
-    └── receitas.md
-commands/                       # Atalhos do Claude Code (/ztalk:...)
-examples/                       # Conversas de exemplo com dados fictícios
-evals/                          # Casos de avaliação
-tests/scenarios/                # Registros com e sem a skill
-scripts/                        # Validador, testes e empacotamento
-```
+A skill fica em [`skills/ztalk/`](skills/ztalk/). O agente lê primeiro o
+[`SKILL.md`](skills/ztalk/SKILL.md), com a forma de trabalho, os níveis de risco e as
+armadilhas, e abre os guias de [`references/`](skills/ztalk/references/) só quando a
+tarefa pede:
+
+| Guia | Assunto |
+|---|---|
+| [`seguranca-e-riscos.md`](skills/ztalk/references/seguranca-e-riscos.md) | Confirmações por ferramenta, LGPD e segredos |
+| [`automacoes.md`](skills/ztalk/references/automacoes.md) | URAs e automações: linguagem de fluxos, edição, versões e depuração |
+| [`gatilhos-e-integracoes.md`](skills/ztalk/references/gatilhos-e-integracoes.md) | Gatilhos, capturas de webhook, agendamentos, extensões e webapps |
+| [`assistentes-ia.md`](skills/ztalk/references/assistentes-ia.md) | Assistentes de IA, modelos, custo, voz e chat de teste |
+| [`conhecimento-e-arquivos.md`](skills/ztalk/references/conhecimento-e-arquivos.md) | FAQs, bases de conhecimento e envio de arquivos |
+| [`crm-e-catalogo.md`](skills/ztalk/references/crm-e-catalogo.md) | Funis, oportunidades, produtos, preços e carrinho |
+| [`atendimento-e-cadastros.md`](skills/ztalk/references/atendimento-e-cadastros.md) | Filas, usuários, horários, contatos, etiquetas, tickets, tarefas e formulários |
+| [`campanhas-e-pesquisas.md`](skills/ztalk/references/campanhas-e-pesquisas.md) | Campanhas de WhatsApp e pesquisas |
+| [`receitas.md`](skills/ztalk/references/receitas.md) | Roteiros completos: atendimento com IA, auditoria, lacunas, depuração |
+
+Outras pastas do repositório:
+
+| Pasta | Conteúdo |
+|---|---|
+| [`commands/`](commands/) | Atalhos do Claude Code (`/ztalk:...`) |
+| [`examples/`](examples/) | Conversas de exemplo com dados fictícios |
+| [`evals/`](evals/) | Casos de avaliação |
+| [`tests/scenarios/`](tests/scenarios/) | Registros com e sem a skill |
+| [`scripts/`](scripts/) | Validador, testes e empacotamento |
 
 ## Contribuindo
 
