@@ -4,7 +4,7 @@ description: Configura e opera a plataforma ZTalk (omni) pelo servidor MCP dela,
 license: MIT
 compatibility: Requer o servidor MCP do ZTalk (nome técnico omni) conectado ao agente. Funciona em Claude Code, Claude.ai/Desktop e outros agentes com suporte a skills e MCP.
 metadata:
-  version: "2.0.2"
+  version: "2.0.3"
   language: pt-BR
   unofficial: "true"
 ---
@@ -40,8 +40,10 @@ fora do ZTalk; nesses casos, diga que a skill não cobre e siga sem ela.
    uma área ou houver dúvida sobre o que está habilitado. Para uma consulta pontual
    cuja ferramenta já carregou, vá direto. O que não existe na instância não está
    disponível: diga isso ao usuário em vez de tentar.
-4. Sem o MCP conectado, explique como conectar (ver README do pacote) e pare. Não
-   invente IDs, nem simule respostas.
+4. Sem o MCP conectado, explique ao usuário como conectar e pare: ele precisa pedir
+   ao administrador da instância a URL do MCP e a credencial de acesso e adicionar o
+   servidor no agente (no Claude Code, `claude mcp add --transport http`; no
+   Claude.ai, Configurações › Conectores). Não invente IDs nem simule respostas.
 
 ## Ciclo de trabalho
 
@@ -57,8 +59,10 @@ ao passo 2.
    precisa de funil, duas etapas, catálogo e grupo de produtos). Aponte riscos,
    custo e alternativas melhores. Se o pedido vai contra o objetivo declarado, diga.
 4. **Propor o plano.** Mostre ao usuário, em linguagem simples, o que será criado ou
-   alterado, em que ordem, o que fica de fora e como desfazer. Para mudanças de risco
-   médio ou alto, espere o "ok".
+   alterado, em que ordem, o que fica de fora e como desfazer. Espere o "ok" quando o
+   plano tiver várias etapas ou alterar algo que já atende clientes, e a confirmação
+   explícita nas ações com efeito no mundo real ou destrutivas (tabela de níveis
+   abaixo). Numa gravação simples e reversível, informe e siga.
 5. **Executar.** Antes de alterar algo que já existe, guarde o estado lido (o
    objeto do `*_get`, ou a revisão do fluxo): é ele que permite desfazer. Execute
    uma etapa por vez, guardando os IDs devolvidos para as seguintes. A maioria das
@@ -86,7 +90,6 @@ desta skill. Para gastar menos e responder mais rápido:
   em `*_update`, envie só os campos que mudam (exceto as listas que substituem tudo).
 - Não repita leituras de specs, gramática ou capacidades na mesma sessão.
 - Use paginação (`limit`/`skip`) em listas grandes e resuma em vez de despejar.
-- Não abra guias que a tarefa não usa.
 
 ## Níveis de risco
 

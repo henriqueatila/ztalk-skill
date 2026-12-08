@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.0.3] - 2026-12-08
+
+### Alterado
+
+- Regra de aprovação clara: o agente espera o "ok" em planos com várias etapas ou que alteram algo que já atende clientes, e confirmação explícita em ações com efeito real ou destrutivas.
+- Sem o MCP conectado, o agente explica ali mesmo como conectar, em vez de mandar ler o README.
+- Removida uma instrução repetida.
+
 ## [2.0.2] - 2026-12-08
 
 ### Alterado
