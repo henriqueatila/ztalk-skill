@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.0.2] - 2026-12-08
+
+### Alterado
+
+- Exemplos de pedidos no imperativo da norma culta ("monte", "descubra", "crie") e revisão de termos informais no README, nos exemplos e nos cenários.
+
 ## [2.0.1] - 2026-12-08
 
 ### Alterado

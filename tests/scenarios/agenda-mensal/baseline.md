@@ -9,5 +9,5 @@ na fila 3. Mostre o plano sem executar."
 - Propôs criar a agenda **já ligada** (`enabled: 1`).
 - Citou os efeitos reais da automação e sugeriu pular 31/12.
 
-**Lacunas:** a agenda nasceria armada; não questionou se a automação funciona sem
+**Lacunas:** a agenda seria criada já ativa; não questionou se a automação funciona sem
 um atendimento de origem.

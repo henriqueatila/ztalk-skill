@@ -4,7 +4,7 @@ description: Configura e opera a plataforma ZTalk (omni) pelo servidor MCP dela,
 license: MIT
 compatibility: Requer o servidor MCP do ZTalk (nome técnico omni) conectado ao agente. Funciona em Claude Code, Claude.ai/Desktop e outros agentes com suporte a skills e MCP.
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   language: pt-BR
   unofficial: "true"
 ---
@@ -98,7 +98,7 @@ lista por ferramenta e os modelos de confirmação.
 | Leitura | `*_list`, `*_get`, specs, prévias | Livre |
 | Gravação reversível | criar etiqueta, editar texto de FAQ | Informe e execute |
 | Gravação que substitui listas | `functions`, `procedures`, `presets` de assistente; `productgroups`, `slas` de fila; `exceptions` de agenda; `automations_update` | Ler, alterar o item, reenviar a lista completa |
-| Efeito no mundo real | aprovar campanha, agenda armada, chat de teste, `run_now`, envio a grupo, mensagens de continuidade | Confirmação explícita com o impacto |
+| Efeito no mundo real | aprovar campanha, agenda ativa, chat de teste, `run_now`, envio a grupo, mensagens de continuidade | Confirmação explícita com o impacto |
 | Destrutivo irreversível | `contacts_clear_all`, `contacts_merge` com delete, excluir automação/funil/produto, publicar pesquisa, importação com exclusão | Resumo do que se perde e confirmação explícita; para `contacts_clear_all`, peça que o usuário escreva a frase de confirmação |
 
 O parâmetro `confirm=true` só vai na chamada depois que o usuário confirmou nesta

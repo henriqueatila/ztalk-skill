@@ -2,7 +2,7 @@
 
 Dados fictícios.
 
-> **Você:** dispara o aviso de manutenção pra essa lista de 1.200 clientes amanhã às 9h
+> **Você:** Dispare o aviso de manutenção para esta lista de 1.200 clientes amanhã às 9h.
 
 **Agente (com a skill):**
 
@@ -23,7 +23,7 @@ Plano:
 
 Posso criar a campanha pendente?
 
-> **Você:** pode
+> **Você:** Pode criar.
 
 **Agente:** Campanha 87 criada e pendente. 1.187 números aceitos e 13 descartados
 (sem telefone válido). Revise a amostra abaixo. Para liberar, confirme: **aprovar a

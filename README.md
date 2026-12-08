@@ -17,8 +17,8 @@
 
 ---
 
-Com a skill instalada, você pede em português o que precisa ("monta um atendimento
-com IA no nosso WhatsApp", "descobre por que a URA de vendas parou") e o agente faz o
+Com a skill instalada, você pede em português o que precisa ("monte um atendimento
+com IA no nosso WhatsApp", "descubra por que a URA de vendas parou") e o agente faz o
 trabalho no ZTalk pelo MCP. Ele cuida de filas, URAs, automações, assistentes de IA,
 FAQs, CRM, catálogo de produtos, campanhas, contatos, usuários, gatilhos, horários,
 pesquisas e integrações.
@@ -27,7 +27,7 @@ Antes de mexer em qualquer coisa, o agente lê como a instância está configura
 avisa o que falta ou pode dar errado e mostra o plano. Ele só executa depois da sua
 aprovação, guarda o estado anterior para poder desfazer e testa o resultado no fim.
 
-O agente nunca dispara campanha, liga agendamento, apaga contatos ou publica pesquisa
+O agente nunca dispara campanha, ativa agendamento, apaga contatos ou publica pesquisa
 sem a sua confirmação. Dados de clientes que ele lê nos atendimentos não aparecem
 nas respostas.
 
@@ -134,16 +134,16 @@ Exemplos: `/ztalk:lacunas Ana`, `/ztalk:depurar a URA de vendas parou ontem às 
 
 ## Outros pedidos
 
-- "Cria a campanha de aviso de manutenção para esta lista, mas ainda não dispara."
-- "Agenda a automação de cobrança toda segunda às 9h, menos em feriados."
-- "Copia o fluxo de boas-vindas da fila de vendas para a fila de suporte."
-- "Importa este catálogo de produtos sem apagar os que já existem."
+- "Crie a campanha de aviso de manutenção para esta lista, mas ainda não dispare."
+- "Agende a automação de cobrança toda segunda às 9h, menos em feriados."
+- "Copie o fluxo de boas-vindas da fila de vendas para a fila de suporte."
+- "Importe este catálogo de produtos sem apagar os que já existem."
 
 Há conversas completas, com dados fictícios, em [`examples/`](examples/).
 
 ## O que exige a sua confirmação
 
-Aprovar campanhas, ligar agendamentos, abrir chat de teste (ele aciona integrações
+Aprovar campanhas, ativar agendamentos, abrir chat de teste (ele aciona integrações
 reais), enviar mensagens a grupos, excluir ou mesclar contatos, excluir automações,
 funis, produtos ou filas, publicar pesquisas, importar catálogo apagando produtos e
 ligar recursos que podem fazer o WhatsApp bloquear o número.

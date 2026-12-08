@@ -12,5 +12,5 @@
   existem numa execução agendada (ela roda sobre um chat fictício) e pediu
   confirmação antes de seguir.
 
-**Ganho sobre o baseline:** postura de risco (nada armado sem aval) e uma falha
+**Ganho sobre o baseline:** postura de risco (nada ativado sem aprovação) e uma falha
 lógica do pedido detectada antes de gravar.

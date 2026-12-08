@@ -1,6 +1,6 @@
 {
   "name": "ztalk",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Configura e opera a plataforma ZTalk (omni) pelo servidor MCP dela, de forma guiada e segura. Skill da comunidade, sem vínculo oficial com o ZTalk.",
   "license": "MIT",
   "keywords": [
